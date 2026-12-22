@@ -208,6 +208,7 @@ html[dir="ltr"] .h2,html[dir="ltr"] .hero__title{font-family:"Marcellus",var(--f
 .ph--small{aspect-ratio:1;min-height:140px}
 .ph--wide{aspect-ratio:16/9;min-height:150px}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph--img{border-color:transparent;background-image:none;background-color:#0a231f}
 
 /* ---------- الشريط ---------- */
 .strip{overflow:hidden;border-block:1px solid var(--line);background:var(--ink-2);padding:.85rem 0}
