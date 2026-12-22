@@ -26,8 +26,8 @@ service cloud.firestore {
     // اللي مسموح للزائر يحفظه، وبشروط
     function validRegistration() {
       let d = request.resource.data;
-      return d.keys().hasAll(['name', 'age', 'brand', 'offering', 'phone', 'createdAt'])
-        && d.keys().hasOnly(['name', 'age', 'brand', 'offering', 'phone',
+      return d.keys().hasAll(['name', 'age', 'brand', 'offering', 'phone', 'photo', 'createdAt'])
+        && d.keys().hasOnly(['name', 'age', 'brand', 'offering', 'phone', 'photo',
                              'packageId', 'packageName', 'price', 'lang',
                              'createdAt', 'createdAtLocal'])
         && d.name is string && d.name.size() >= 2 && d.name.size() <= 80
@@ -35,6 +35,8 @@ service cloud.firestore {
         && d.brand is string && d.brand.size() >= 2 && d.brand.size() <= 80
         && d.offering is string && d.offering.size() >= 3 && d.offering.size() <= 600
         && d.phone is string && d.phone.matches('^01[0125][0-9]{8}$')
+        && d.photo is string && d.photo.size() > 500 && d.photo.size() <= 700000
+        && d.photo.matches('^data:image/(jpeg|png|webp);base64,.+')
         && d.createdAt == request.time;
     }
 

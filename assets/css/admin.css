@@ -52,3 +52,6 @@ tbody tr:hover{background:rgba(216,180,90,.05)}
 td.phone{font-variant-numeric:tabular-nums;white-space:nowrap;direction:ltr;text-align:start}
 .adm-empty{color:var(--dim);text-align:center;padding:2rem}
 @media (max-width:600px){.adm-keyform{flex-direction:column}}
+
+/* صورة منتجات العارض */
+.thumb{display:block;width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid rgba(255,255,255,.14);cursor:zoom-in}

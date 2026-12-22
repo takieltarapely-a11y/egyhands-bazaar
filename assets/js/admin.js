@@ -142,6 +142,7 @@
           brand: v.brand || "",
           offering: v.offering || "",
           phone: v.phone || "",
+          photo: v.photo || "",
           packageName: v.packageName || v.packageId || "",
           price: Number(v.price) || 0,
           date: stampToDate(v.createdAt) || (v.createdAtLocal ? new Date(v.createdAtLocal) : null),
@@ -214,6 +215,9 @@
       return "<tr>" +
         "<td>" + (i + 1) + "</td>" +
         "<td>" + esc(r.name) + "</td>" +
+        "<td>" + (r.photo
+          ? '<a href="' + esc(r.photo) + '" target="_blank" rel="noopener"><img class="thumb" src="' + esc(r.photo) + '" alt="' + esc(r.brand) + '" loading="lazy"></a>'
+          : '<span class="adm-muted">—</span>') + "</td>" +
         "<td>" + esc(r.age) + "</td>" +
         "<td>" + esc(r.brand) + "</td>" +
         "<td>" + esc(r.offering) + "</td>" +

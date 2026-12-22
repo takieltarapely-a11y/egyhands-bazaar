@@ -371,6 +371,59 @@
     $$(".field").forEach(function (f) { f.classList.remove("invalid"); });
   }
 
+  /* ---------------- صورة منتجات العارض ---------------- */
+  var photoData = null;
+  var PHOTO_MAX = 1000;
+
+  function compressImage(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var w = img.naturalWidth, h = img.naturalHeight;
+          if (!w || !h) throw new Error("empty");
+          var scale = Math.min(1, PHOTO_MAX / Math.max(w, h));
+          var cw = Math.round(w * scale), ch = Math.round(h * scale);
+          var canvas = document.createElement("canvas");
+          canvas.width = cw; canvas.height = ch;
+          canvas.getContext("2d").drawImage(img, 0, 0, cw, ch);
+          URL.revokeObjectURL(url);
+          var q = 0.72;
+          var data = canvas.toDataURL("image/jpeg", q);
+          while (data.length > 620000 && q > 0.36) {
+            q -= 0.1;
+            data = canvas.toDataURL("image/jpeg", q);
+          }
+          resolve(data);
+        } catch (err) { URL.revokeObjectURL(url); reject(err); }
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error("bad image")); };
+      img.src = url;
+    });
+  }
+
+  function initPhoto() {
+    var input = $("#fPhoto");
+    if (!input) return;
+    input.addEventListener("change", async function () {
+      var file = input.files && input.files[0];
+      if (!file) return;
+      clearError();
+      try {
+        photoData = await compressImage(file);
+      } catch (err) {
+        photoData = null;
+        showError(t("booking.photoBad"), input);
+        return;
+      }
+      var prev = $("#photoPreview");
+      if (prev) { prev.src = photoData; prev.hidden = false; }
+      var hint = $("#photoHint");
+      if (hint) hint.textContent = t("booking.photoChange");
+    });
+  }
+
   function readForm() {
     return {
       name: $("#fName").value.trim(),
@@ -379,6 +432,7 @@
       offering: $("#fOffer").value.trim(),
       phone: normalizePhone($("#fPhone").value),
       packageId: $("#fPack").value,
+      photo: photoData,
     };
   }
 
@@ -388,6 +442,7 @@
     if (!d.brand || d.brand.length < 2) return { msg: t("booking.required"), field: $("#fBrand") };
     if (!d.offering || d.offering.length < 3) return { msg: t("booking.required"), field: $("#fOffer") };
     if (!PHONE_RE.test(d.phone)) return { msg: t("booking.badPhone"), field: $("#fPhone") };
+    if (!d.photo) return { msg: t("booking.photoRequired"), field: $("#fPhoto") };
     return null;
   }
 
@@ -438,6 +493,7 @@
       brand: data.brand,
       offering: data.offering,
       phone: data.phone,
+      photo: data.photo,
       packageId: p.id,
       packageName: p.nameAr,
       price: p.price,
@@ -494,6 +550,9 @@
 
     $("#againBtn").addEventListener("click", function () {
       form.reset();
+      photoData = null;
+      var prev = $("#photoPreview"); if (prev) { prev.hidden = true; prev.removeAttribute("src"); }
+      var hint = $("#photoHint"); if (hint) hint.textContent = t("booking.photoHint");
       form.hidden = false;
       $("#success").hidden = true;
       lastRegistration = null;
@@ -525,6 +584,7 @@
     initNav();
     initAudio();
     initForm();
+    initPhoto();
     initLinks();
     initGate();
     window.addEventListener("scroll", onScroll, { passive: true });

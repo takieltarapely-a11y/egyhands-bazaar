@@ -154,7 +154,6 @@
           <div><b>2</b><span data-i18n="steps.1">ابعتها واتساب</span></div>
           <div><b>3</b><span data-i18n="steps.2">ادفع العربون</span></div>
         </div>
-        <div class="ph ph--wide ph--img reveal" data-ph="form"><img src="assets/img/hall.jpg" alt="قاعة قصر غرناطة" style="object-position:50% 46%"></div>
       </div>
 
       <div class="card form-card reveal">
@@ -180,6 +179,15 @@
           <div class="field">
             <label for="fOffer" data-i18n="booking.offering">بتقدّم إيه</label>
             <textarea id="fOffer" name="offering" rows="3" required data-i18n-ph="booking.offeringPh" placeholder="اكتب في سطرين: منتجاتك والفئة"></textarea>
+          </div>
+          <div class="field">
+            <label for="fPhoto" data-i18n="booking.photo">صورة من منتجاتك</label>
+            <div class="upload">
+              <input id="fPhoto" name="photo" type="file" accept="image/*" hidden>
+              <label class="upload__btn" for="fPhoto" id="photoBtnLabel" data-i18n="booking.photoBtn">اختار صورة</label>
+              <span class="upload__hint" id="photoHint" data-i18n="booking.photoHint">صورة واحدة واضحة لمنتجاتك</span>
+              <img class="upload__preview" id="photoPreview" alt="" hidden>
+            </div>
           </div>
           <div class="field">
             <label for="fPack" data-i18n="booking.package">الباقة</label>

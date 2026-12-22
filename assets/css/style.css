@@ -378,3 +378,10 @@ body.no-motion .reveal{opacity:1;transform:none}
   .scroll-hint i{animation:none}
   .gate__enter{animation:none}
 }
+
+/* صورة منتجات العارض */
+.upload{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;border:1px dashed var(--line);border-radius:var(--r);padding:.9rem;background:rgba(255,255,255,.02)}
+.upload__btn{cursor:pointer;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:.5rem 1.1rem;font-size:.88rem;transition:background .25s var(--ease),color .25s var(--ease)}
+.upload__btn:hover{background:var(--gold);color:#20180a}
+.upload__hint{font-size:.8rem;opacity:.7}
+.upload__preview{display:block;width:100%;max-height:240px;object-fit:cover;border-radius:calc(var(--r) - 4px);margin-top:.2rem}
