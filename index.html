@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Egyhands Bazaar — Ramadan Edition | حجز العارضين</title>
+<meta name="description" content="بازار Egyhands في قصر غرناطة — ٢٨–٢٩ يناير ٢٠٢٧. احجز مكانك كعارض: خيمة وترابيزة، وعربون ٥٠٪.">
+<meta property="og:title" content="Egyhands Bazaar — Ramadan Edition">
+<meta property="og:description" content="بازار العارضين في قصر غرناطة — ٢٨–٢٩ يناير ٢٠٢٧.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}.gate{display:none!important}body.locked{overflow:auto;height:auto}</style></noscript>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%230b2b26'/><path d='M32 8c8 8 14 14 14 24a14 14 0 0 1-28 0c0-10 6-16 14-24z' fill='%23d8b45a'/></svg>">
+</head>
+<body>
+
+<!-- ===== شاشة الدخول: باب القصر ===== -->
+<div class="gate" id="gate">
+  <div class="gate__doors" aria-hidden="true">
+    <div class="gate__door gate__door--right">
+      <span class="gate__arch"></span><span class="gate__stud"></span>
+    </div>
+    <div class="gate__door gate__door--left">
+      <span class="gate__arch"></span><span class="gate__stud"></span>
+    </div>
+  </div>
+  <div class="gate__inner">
+    <p class="gate__kicker" data-i18n="gate.kicker">قصر غرناطة</p>
+    <h1 class="gate__title">Egyhands <span>Bazaar</span></h1>
+    <p class="gate__sub" data-i18n="gate.subtitle">Ramadan Edition</p>
+    <p class="gate__line" data-i18n="gate.line">باب القصر بيتفتح على بازار العارضين</p>
+    <button class="btn btn--gold gate__enter" id="gateEnter" type="button" data-i18n="gate.enter">ادخل القصر</button>
+    <button class="gate__lang" id="gateLang" type="button" aria-label="تغيير اللغة" data-i18n-aria="a11y.lang"><span data-i18n="langLabel">EN</span></button>
+    <p class="gate__hint" data-i18n="gate.hint">الصوت شغال — تقدر تقفله من فوق في أي وقت</p>
+  </div>
+</div>
+
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<!-- ===== الهيدر ===== -->
+<header class="site-head" id="siteHead">
+  <a class="brand" href="#top" aria-label="Egyhands Bazaar">
+    <span class="brand__mark" aria-hidden="true"></span>
+    <span class="brand__text">Egyhands <em>Bazaar</em></span>
+  </a>
+  <nav class="nav" id="nav">
+    <a href="#about" data-i18n="nav.about">البازار</a>
+    <a href="#categories" data-i18n="nav.categories">الفئات</a>
+    <a href="#packages" data-i18n="nav.packages">الباقات</a>
+    <a href="#booking" data-i18n="nav.book">احجز الآن</a>
+    <a href="#contact" data-i18n="nav.contact">تواصل</a>
+  </nav>
+  <div class="head-tools">
+    <button class="icon-btn" id="muteBtn" type="button" aria-pressed="false" aria-label="كتم الصوت" data-i18n-aria="a11y.mute">
+      <svg class="ico ico--on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <svg class="ico ico--off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span class="icon-btn__label" id="muteLabel" data-i18n="a11y.mute">الصوت</span>
+    </button>
+    <button class="lang-btn" id="langBtn" type="button" aria-label="تغيير اللغة" data-i18n-aria="a11y.lang"><span data-i18n="langLabel">EN</span></button>
+    <button class="burger" id="burger" type="button" aria-label="القائمة" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===== الهيرو ===== -->
+  <section class="hero" id="hero">
+    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="hero__arches" aria-hidden="true">
+      <span class="arch arch--1"></span>
+      <span class="arch arch--2"></span>
+      <span class="arch arch--3"></span>
+    </div>
+    <div class="wrap hero__wrap">
+      <p class="eyebrow reveal" data-i18n="hero.kicker">٢٨–٢٩ يناير ٢٠٢٧</p>
+      <h2 class="hero__title reveal" data-i18n="hero.title">بازار العارضين</h2>
+      <p class="hero__sub reveal" data-i18n="hero.subtitle">مشهد رمضاني في قصر غرناطة: صنعة مصرية، براندات هاند ميد، وناس بتشتري من إيدك.</p>
+      <div class="hero__cta reveal">
+        <a class="btn btn--gold" href="#booking" data-i18n="hero.ctaPrimary">احجز مكانك</a>
+        <a class="btn btn--ghost" href="#packages" data-i18n="hero.ctaSecondary">شوف الباقات</a>
+      </div>
+      <dl class="hero__meta reveal">
+        <div><dt data-i18n="hero.metaVenue">المكان</dt><dd data-i18n="meta.venue">قصر غرناطة</dd></div>
+        <div><dt data-i18n="hero.metaDate">التاريخ</dt><dd data-i18n="meta.date">٢٨–٢٩ يناير ٢٠٢٧</dd></div>
+        <div><dt data-i18n="hero.metaTime">المواعيد</dt><dd data-i18n="meta.start">من ٩ صباحًا</dd></div>
+      </dl>
+    </div>
+    <!-- مكان صورة الهيرو: حط الصورة هنا -->
+    <div class="hero__frame ph reveal" data-ph="hero">
+      <span class="ph__label" data-i18n="ph.hero">مكان صورة — قصر غرناطة</span>
+    </div>
+    <a class="scroll-hint" href="#about"><span data-i18n="hero.scroll">انزل تحت</span><i aria-hidden="true"></i></a>
+  </section>
+
+  <!-- ===== شريط متحرك ===== -->
+  <div class="strip" aria-hidden="true">
+    <div class="strip__track" id="stripTrack"></div>
+  </div>
+
+  <!-- ===== عن البازار ===== -->
+  <section class="section about" id="about">
+    <div class="wrap grid-2">
+      <div class="about__text">
+        <p class="kicker reveal" data-i18n="about.kicker">عن البازار</p>
+        <h2 class="h2 reveal" data-i18n="about.title">مش بس مكان تعرض فيه — ده يوم الناس تتعرف عليك</h2>
+        <p class="lead reveal" data-i18n="about.body">بازار Egyhands بيجمع العارضين اللي بيصنعوا بإيديهم في مكان واحد، في قصر غرناطة، لمدة يومين في رمضان. الزائر بيلف بين الخيام، يشوف الشغل، ويقابل صاحب البراند نفسه. مكانك جاهز: خيمة، ترابيزة، ومساحة تعرض فيها شغلك بالشكل اللي يليق بيه.</p>
+        <ul class="facts reveal" id="facts"></ul>
+        <p class="tiny reveal" data-i18n="about.note">الباقي بيتحسب قبل البازار بأسبوع.</p>
+      </div>
+      <div class="about__media">
+        <div class="ph ph--tall reveal" data-ph="about"><span class="ph__label" data-i18n="ph.about">مكان صورة — الخيام</span></div>
+        <div class="ph ph--small reveal" data-ph="about2"><span class="ph__label" data-i18n="ph.about2">مكان صورة</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== الفئات ===== -->
+  <section class="section categories" id="categories">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker reveal" data-i18n="categories.kicker">الفئات</p>
+        <h2 class="h2 reveal" data-i18n="categories.title">بنقبل البراندات دي</h2>
+        <p class="lead reveal" data-i18n="categories.subtitle">لو شغلك داخل في واحدة من الفئات دي، مكانك عندنا.</p>
+      </div>
+      <ul class="cat-grid" id="catGrid"></ul>
+    </div>
+  </section>
+
+  <!-- ===== الباقات ===== -->
+  <section class="section packages" id="packages">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker reveal" data-i18n="packages.kicker">الباقات</p>
+        <h2 class="h2 reveal" data-i18n="packages.title">اختار المساحة اللي تناسبك</h2>
+        <p class="lead reveal" data-i18n="packages.subtitle">السعر للسنتين — يوم ٢٨ ويوم ٢٩ يناير.</p>
+      </div>
+      <div class="pack-grid" id="packGrid"></div>
+      <p class="deposit-note reveal" data-i18n="packages.deposit">تدفع ٥٠٪ عربون وقت الحجز، والباقي قبل البازار بأسبوع.</p>
+    </div>
+  </section>
+
+  <!-- ===== الحجز ===== -->
+  <section class="section booking" id="booking">
+    <div class="wrap grid-2 grid-2--form">
+      <div class="booking__intro">
+        <p class="kicker reveal" data-i18n="booking.kicker">احجز الآن</p>
+        <h2 class="h2 reveal" data-i18n="booking.title">سجّل بياناتك</h2>
+        <p class="lead reveal" data-i18n="booking.subtitle">التسجيل برقم التليفون بس، من غير باسورد. بعد التسجيل هتطلع على واتساب برسالة جاهزة فيها بياناتك.</p>
+        <div class="steps reveal">
+          <div><b>1</b><span data-i18n="steps.0">املأ البيانات</span></div>
+          <div><b>2</b><span data-i18n="steps.1">ابعتها واتساب</span></div>
+          <div><b>3</b><span data-i18n="steps.2">ادفع العربون</span></div>
+        </div>
+        <div class="ph ph--wide reveal" data-ph="form"><span class="ph__label" data-i18n="ph.form">مكان صورة — الشغل اليدوي</span></div>
+      </div>
+
+      <div class="card form-card reveal">
+        <form id="bookForm" novalidate>
+          <div class="field">
+            <label for="fName" data-i18n="booking.name">الاسم</label>
+            <input id="fName" name="name" type="text" autocomplete="name" required data-i18n-ph="booking.namePh" placeholder="اسمك بالكامل">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="fAge" data-i18n="booking.age">السن</label>
+              <input id="fAge" name="age" type="number" inputmode="numeric" min="16" max="90" required data-i18n-ph="booking.agePh" placeholder="٢٣">
+            </div>
+            <div class="field">
+              <label for="fPhone" data-i18n="booking.phone">رقم التليفون</label>
+              <input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="01xxxxxxxxx">
+            </div>
+          </div>
+          <div class="field">
+            <label for="fBrand" data-i18n="booking.brand">اسم البراند</label>
+            <input id="fBrand" name="brand" type="text" required data-i18n-ph="booking.brandPh" placeholder="اسم البراند أو النشاط">
+          </div>
+          <div class="field">
+            <label for="fOffer" data-i18n="booking.offering">بتقدّم إيه</label>
+            <textarea id="fOffer" name="offering" rows="3" required data-i18n-ph="booking.offeringPh" placeholder="اكتب في سطرين: منتجاتك والفئة"></textarea>
+          </div>
+          <div class="field">
+            <label for="fPack" data-i18n="booking.package">الباقة</label>
+            <select id="fPack" name="package"></select>
+          </div>
+          <p class="form-error" id="formError" role="alert" hidden></p>
+          <button class="btn btn--gold btn--block" type="submit" id="submitBtn" data-i18n="booking.submit">سجّل واحجز</button>
+          <p class="tiny" data-i18n="booking.privacy">بياناتك بتستخدم في تنظيم البازار والتواصل معاك بس.</p>
+        </form>
+
+        <div class="success" id="success" hidden>
+          <div class="success__mark" aria-hidden="true">✓</div>
+          <h3 data-i18n="booking.successTitle">تم تسجيلك</h3>
+          <p data-i18n="booking.successBody">بياناتك اتسجلت. دوس تحت وهتفتح واتساب برسالة جاهزة فيها بياناتك وطلب العربون — ابعتها وأكمل معانا.</p>
+          <p class="success__note" id="successNote" hidden data-i18n="booking.successNoDb">البيانات متسجلتش على السيرفر، بس الرسالة فيها كل حاجة — ابعتها على واتساب وخلاص.</p>
+          <a class="btn btn--wa btn--block" id="waBtn" href="#" target="_blank" rel="noopener" data-i18n="booking.successWhatsapp">افتح واتساب وكمّل الحجز</a>
+          <button class="link-btn" type="button" id="againBtn" data-i18n="booking.again">سجّل حد تاني</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== تواصل ===== -->
+  <section class="section contact" id="contact">
+    <div class="wrap contact__wrap">
+      <div>
+        <p class="kicker reveal" data-i18n="contact.kicker">تواصل</p>
+        <h2 class="h2 reveal" data-i18n="contact.title">استفسار أو دعم فني</h2>
+        <p class="lead reveal" data-i18n="contact.body">لو عندك سؤال عن المساحة أو الباقات، أو حصلت مشكلة في التسجيل، كلمنا على الرقم ده.</p>
+        <p class="tiny reveal" data-i18n="contact.hours">من ١٠ صباحًا لـ ٦ مساءً</p>
+      </div>
+      <div class="phone-card reveal">
+        <a class="phone-card__num" id="phoneLink" href="tel:01044374222" dir="ltr">01044374222</a>
+        <div class="phone-card__acts">
+          <a class="btn btn--ghost" id="callBtn" href="tel:01044374222" data-i18n="contact.call">اتصل</a>
+          <a class="btn btn--wa" id="waContact" href="#" target="_blank" rel="noopener" data-i18n="contact.whatsapp">واتساب</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot__wrap">
+    <span class="brand__text">Egyhands <em>Bazaar</em></span>
+    <span class="tiny" data-i18n="footer.made">Egyhands Bazaar — Ramadan Edition</span>
+    <span class="tiny">© <span id="year">2026</span> — <span data-i18n="footer.rights">كل الحقوق محفوظة</span></span>
+  </div>
+</footer>
+
+<a class="float-wa" id="floatWa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.1 14.9l-.4-.2-2.6.7.7-2.5-.2-.4A8 8 0 0 1 12 4zm-3.3 4c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2s.8 2.2.9 2.4c.1.2 1.6 2.6 4 3.5 2 .8 2.4.7 2.8.6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3l-1.7-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.1-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.5c.1-.2.1-.3.2-.5 0-.2 0-.3-.1-.4l-.7-1.7c-.2-.4-.4-.4-.6-.4h-.5z"/></svg>
+</a>
+
+<audio id="themeAudio" loop preload="none"></audio>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

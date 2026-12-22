@@ -1,0 +1,54 @@
+rules_version = '2';
+
+// ============================================================
+//  Egyhands Bazaar — قواعد قاعدة البيانات (Firestore)
+//  الأدمن الوحيد دلوقتي: takieltarapely@gmail.com
+//  عايز تضيف أدمن تاني؟ ضيف إيميله في اللستة اللي جوه adminEmails
+//  (كل إيميل بين علامتين تنصيص وبعده فاصلة).
+//  لو اللستة فاضية = محدش يقدر يقرأ التسجيلات.
+// ============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function adminEmails() {
+      return [
+        'takieltarapely@gmail.com'
+      ];
+    }
+
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email is string
+        && request.auth.token.email in adminEmails();
+    }
+
+    // اللي مسموح للزائر يحفظه، وبشروط
+    function validRegistration() {
+      let d = request.resource.data;
+      return d.keys().hasAll(['name', 'age', 'brand', 'offering', 'phone', 'createdAt'])
+        && d.keys().hasOnly(['name', 'age', 'brand', 'offering', 'phone',
+                             'packageId', 'packageName', 'price', 'lang',
+                             'createdAt', 'createdAtLocal'])
+        && d.name is string && d.name.size() >= 2 && d.name.size() <= 80
+        && d.age is int && d.age >= 16 && d.age <= 90
+        && d.brand is string && d.brand.size() >= 2 && d.brand.size() <= 80
+        && d.offering is string && d.offering.size() >= 3 && d.offering.size() <= 600
+        && d.phone is string && d.phone.matches('^01[0125][0-9]{8}$')
+        && d.createdAt == request.time;
+    }
+
+    match /registrations/{docId} {
+      // القراءة والتصدير للأدمن بس
+      allow read: if isAdmin();
+      // التسجيل: أي زائر يقدر يضيف سجل واحد صحيح، ومش يقدر يعدّل أو يمسح
+      allow create: if validRegistration();
+      allow update, delete: if false;
+    }
+
+    // أي حاجة تانية في قاعدة البيانات: ممنوعة تمامًا
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
